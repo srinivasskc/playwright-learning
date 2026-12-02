@@ -59,17 +59,17 @@ export default defineConfig({
       name: 'qatestacademy',
       testMatch: /(chaining|filtering)\.spec\.ts/,
       grep: /Chaining Locators/,
-      use: { ...devices['Desktop Chrome'], testIdAttribute: 'data-testid' },
+      use: { ...devices['Desktop Chrome'], testIdAttribute: 'data-test' },
     },
 
     {
       name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
+      use: { ...devices['Desktop Firefox'], testIdAttribute: 'data-test' },
     },
 
     {
       name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
+      use: { ...devices['Desktop Safari'], testIdAttribute: 'data-test' },
     },
 
     /* Test against mobile viewports. */

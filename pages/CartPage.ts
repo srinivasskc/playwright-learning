@@ -6,6 +6,6 @@ export class CartPage {
 
     constructor(page: Page) {
         this.page = page
-        this.backPackLinkItem = page.getByTestId('item-4-title-link')
+        this.backPackLinkItem = page.getByText('Sauce Labs Backpack', { exact: true })
     }
 }
