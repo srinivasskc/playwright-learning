@@ -5,7 +5,6 @@ import {CartPage} from '../../pages/CartPage'
 
 test("Verification of Pages after Login", async({page}) => {
     const loginPageObj = new LoginPage(page)
-
     await loginPageObj.goToLoginPage()
     await loginPageObj.login("standard_user", "secret_sauce")
     await loginPageObj.verifyLoginSuccess()
