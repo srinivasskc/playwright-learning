@@ -61,3 +61,14 @@
 ## 
 - baseURL: process.env.BASE_URL
 - So, in spec.ts file: await page.goto("/")
+
+
+# Playwright Accessibility Tests
+
+## Install axe-core/playwright
+- npm install @axe-core/playwright
+- pnpm add -D @axe-core/playwright
+
+## Install axe html reporter
+- npm install axe-html-reporter
+- pnpm add -D axe-html-reporter

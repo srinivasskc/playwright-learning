@@ -21,3 +21,7 @@ node_modules/
 
 # Claude Code
 .claude
+
+# Generated reports and caches
+axe-report/
+.deepeval/

@@ -1,7 +1,7 @@
 // Assertions in Playwright
 // Auto Retry Assertions, Non-Auto Retry Assertions.
 
-import {test, expect} from "playwright/test"
+import {test, expect} from "@playwright/test"
 
 
 
