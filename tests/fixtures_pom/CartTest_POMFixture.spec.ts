@@ -1,6 +1,6 @@
 import {fixture_test as test, expect} from '../../fixtures/pageObjectFixture'   
 
-test("Verification of Pages after Login", async({page, loginPage, homePage, cartPage}) => {
+test("Verification of Pages after Login @pomfix", async({page, loginPage, homePage, cartPage}) => {
 
     await loginPage.goToLoginPage()
     await loginPage.login("standard_user", "secret_sauce")
