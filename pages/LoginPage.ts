@@ -14,7 +14,6 @@ export class LoginPage{
     }
 
     // Add action methods using objects.
-
     async goToLoginPage(){
         await this.page.goto("https://www.saucedemo.com/")
     }

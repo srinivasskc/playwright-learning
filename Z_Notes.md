@@ -27,7 +27,7 @@
 - npx playwright test --debug
     
 ## Auto generate tests with Codegen.
-- npx playwright test codegen
+- npx playwright codegen
     
 ## To open last HTML report run
 - npx playwright test show-report
