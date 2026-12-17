@@ -1,6 +1,10 @@
 # Commands Executed
 
-## Installing Playwright
+## PreRequisites
+- node.js is installed and configured
+
+
+## Installing Playwright - This will create a project in Playwright Structure
 - npm init playwright@latest
 
 ## Update Playwright regularly
@@ -21,7 +25,7 @@
 - npx playwright test --project=chromium
     
 ## Runs the tests in a specific file without extension.
-- npx playwright test <example>
+- npx playwright test <tests/example.spec.ts>
     
 ## Runs the tests in debug mode.
 - npx playwright test --debug
@@ -72,3 +76,10 @@
 ## Install axe html reporter
 - npm install axe-html-reporter
 - pnpm add -D axe-html-reporter
+
+
+# Playwright Documentation
+
+### Playwright Autowait
+
+```https://playwright.dev/docs/actionability```

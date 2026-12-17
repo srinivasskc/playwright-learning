@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test('test', async ({ page }) => {
+test('First Playwright Test', async ({ page }) => {
   await page.goto('https://www.weekendtesting.com/');
   await page.getByRole('link', { name: 'About Us' }).click();
   await page.getByText('Accessibility Testing').click();
