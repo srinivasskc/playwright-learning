@@ -83,3 +83,11 @@
 ### Playwright Autowait
 
 ```https://playwright.dev/docs/actionability```
+
+### Playwright Timeouts
+
+```https://playwright.dev/docs/test-timeouts```
+
+### Playwright Assertions
+
+```https://playwright.dev/docs/test-assertions```

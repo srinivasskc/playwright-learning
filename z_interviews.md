@@ -72,12 +72,69 @@ and package-lock.json is related to package.json
 
 - A fixture is a function that runs before a test (setup), provides a value to the test, and runs cleanup after the test (teardown)
 
-
-
 ## Why does Playwright create a new browser context for each test by default?
 
 - To ensure tests are isolated — cookies, localStorage, and session state do not bleed between tests
 
+
+## What is playwright.config.ts file?
+
+- It is a configuration file for Tests to run
+
+## what is testDir: './tests' ?
+
+- It informs from where the tests should execute.
+
+## What are different timeouts?
+
+-- Test timeout	: default: 30_000ms - 30seconds
+-- Expect timeout: default: 5_000ms - 5seconds
+- To override the test timeouts for entire project, we can update in config: timeout: 60_000
+- To override the expect timeouts for entire project, we can update in config: 
+   expect: { timeout: 10_000 }
+
+## which BrowserName in config.ts?
+
+- In config.ts -> use: {browserName:'chromium'}
+
+## Where to add reporter in config.ts?
+
+- In config.ts -> reporter: "html"
+- All these are exported via variable defineConfig
+- export default defineConfig
+
+## In which mode the playwright tests run by default?
+
+- Headless mode.
+
+## If there are multiple tests in one file, how do they run?
+
+- Sequentially
+
+## If there are multiple test files in tests folder, how do they run ?
+
+- Parallely
+
+## What does npx playwright test do?
+
+- It will find out package:  node_modules -> playwright and using it, it runs the test.
+
+## By default it runs in headless mode (no browser), To turn the execution in headed mode via terminal?
+
+- npx playwright test <exampletest.spec.ts> --headed
+
+## To run only a specific test from a test file?
+
+- use test.only()
+
+## To run it on specific browser in headed mode?
+
+- npx playwright test 1-default_fixtures.spec.ts --browser firefox --headed
+
+## In config.ts, how to update for headless or not?
+
+- use : {headless: true} -- runs in background
+- use : {headless: false} -- runs in foreground or ui.
 
 ## what does Promise<void> do?
 

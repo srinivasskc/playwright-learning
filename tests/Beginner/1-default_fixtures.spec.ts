@@ -1,4 +1,4 @@
-import {test} from '@playwright/test'
+import {expect, test} from '@playwright/test'
 
 // Browser Context Fixture
 test("Browser Context Playwright Test", async({browser}) => {
@@ -6,9 +6,12 @@ test("Browser Context Playwright Test", async({browser}) => {
     const page = await context.newPage();
 
     await page.goto("https://rahulshettyacademy.com/loginpagePractise/")
+    console.log(await page.title())
 })
 
 // Page Fixture
 test("Page Playwright Test", async({page}) => {
-    await page.goto("https://rahulshettyacademy.com/loginpagePractise/")
+    await page.goto("https://www.moolya.com/")
+    console.log(await page.title())
+    await expect(page).toHaveTitle("Software Testing Company | Preventing Bugs | Moolya")
 })
