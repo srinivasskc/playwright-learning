@@ -91,3 +91,13 @@
 ### Playwright Assertions
 
 ```https://playwright.dev/docs/test-assertions```
+
+### Playwright Locators
+
+```https://playwright.dev/docs/locators```
+
+### Playwright Class Locators
+
+```https://playwright.dev/docs/api/class-locator```
+
+- Ex: first(), nth(i), last(), allTextContents(), textContent()

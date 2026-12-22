@@ -136,6 +136,31 @@ and package-lock.json is related to package.json
 - use : {headless: true} -- runs in background
 - use : {headless: false} -- runs in foreground or ui.
 
+## Locators Best Strategy
+
+- page.getByRole() to locate by explicit and implicit accessibility attributes.
+- page.getByText() to locate by text content.
+- page.getByLabel() to locate a form control by associated label's text.
+- page.getByPlaceholder() to locate an input by placeholder.
+- page.getByAltText() to locate an element, usually image, by its text alternative.
+- page.getByTitle() to locate an element by its title attribute.
+- page.getByTestId() to locate an element based on its data-testid attribute (other attributes can be configured).
+- If you absolutely must use CSS or XPath locators, you can use page.locator() to create a locator 
+- XPath and CSS selectors can be tied to the DOM structure or implementation. These selectors can break when the DOM structure changes
+
+## Which methods can we use to get the text from the page?
+
+- first(), nth(i), last(), allTextContents(), textContent()
+
+## Which method waits for the element to be attached?
+-  textContent() waits for element.
+
+## Does allTextContents() auto-wait like textContent()?
+- allTextContents() doesn't auto-wait.  It returns whatever is in the DOM at that moment.
+- Alternative approach is: wait for the first product to appear (most direct) 
+- await <locator>.first().waitFor()
+
+
 ## what does Promise<void> do?
 
 - Every async function automatically returns a Promise.
