@@ -5,13 +5,13 @@ A Playwright + TypeScript learning project covering locators, assertions, chaini
 ## Prerequisites
 
 - Node.js (LTS)
-- npm
+- pnpm
 
 ## Setup
 
 ```bash
-npm install
-npx playwright install
+pnpm install
+pnpm exec playwright install
 cp .env.example .env   # then fill in the values
 ```
 
@@ -29,18 +29,18 @@ Environment variables (loaded via `dotenv` in `playwright.config.ts`):
 
 | Command                | Description                         |
 | ---------------------- | ----------------------------------- |
-| `npm test`             | Run all tests                       |
-| `npm run test:headed`  | Run with a visible browser          |
-| `npm run test:ui`      | Open Playwright UI mode             |
-| `npm run test:chrome`  | Chromium only                       |
-| `npm run test:firefox` | Firefox only                        |
-| `npm run test:webkit`  | WebKit only                         |
-| `npm run test:smoke`   | Tests tagged `@smoke`               |
-| `npm run test:debug`   | Run with the Playwright inspector   |
-| `npm run report`       | Open the last HTML report           |
-| `npm run codegen`      | Record a test with codegen          |
-| `npm run lint`         | Lint with ESLint                    |
-| `npm run typecheck`    | Type-check with `tsc --noEmit`      |
+| `pnpm test`            | Run all tests                       |
+| `pnpm test:headed`     | Run with a visible browser          |
+| `pnpm test:ui`         | Open Playwright UI mode             |
+| `pnpm test:chrome`     | Chromium only                       |
+| `pnpm test:firefox`    | Firefox only                        |
+| `pnpm test:webkit`     | WebKit only                         |
+| `pnpm test:smoke`      | Tests tagged `@smoke`               |
+| `pnpm test:debug`      | Run with the Playwright inspector   |
+| `pnpm report`          | Open the last HTML report           |
+| `pnpm codegen`         | Record a test with codegen          |
+| `pnpm lint`            | Lint with ESLint                    |
+| `pnpm typecheck`       | Type-check with `tsc --noEmit`      |
 
 ## Project structure
 

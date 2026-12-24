@@ -5,64 +5,64 @@ Practice Sites: https://rahulshettyacademy.com/practice
 
 ## What is playwright.config.ts?
 
-- This is test runner for entire test suites
+- It is the configuration file for the Playwright test runner. It controls framework settings such as testDir, timeouts, reporter and browser options.
+- The settings are exported with: export default defineConfig({ ... })
 
 ## What is package.json?
 
-- default file created for any node project like playwright. Playwright Dependencies are stored here.
-and package-lock.json is related to package.json
+- The default file created for any Node project, including Playwright. Project dependencies and scripts are listed here.
+- The lock file (package-lock.json for npm, pnpm-lock.yaml for pnpm) records the exact installed versions.
 
 ## What is node modules?
 
-- Playwright related jars are stored in node modules.
+- The node_modules folder stores the installed packages, including Playwright.
 
 ## Where are tests stored?
 
 - Tests are saved in tests folder with spec.ts or spec.js file names
 
+## What does import {test} from '@playwright/test' do?
 
-## What is import {test} from '@playwright/test' does?
+- It imports the test function from the Playwright test runner. Tests declared with it get fixtures, such as a fresh page for each test that asks for one.
 
-- These tests are executed in Playwright environment that launches the browser and provides a fresh page to each test.
+## Where do test annotations come from?
 
-## Where does test annotation comes from?
-
-- test annotation is from '@playwright/test'
+- The test annotations are from '@playwright/test'
 
 ## What is an anonymous function, and why do we use it?
 
-- async tells TypeScript/JavaScript that the function contains asynchronous operations (await).
-- The steps will not get executed in sequence in JS/TS.
-- instead of writing as async function(), we can change to async()=> {}
+- A function without a name. It is passed directly to test() as the body of the test.
+- async marks a function that contains asynchronous operations (await).
+- Without await, a step is started but the code does not wait for it to finish. With await, the steps run in order.
+- Instead of writing async function(), we can write async () => {}
 
 ## without async in method(), what will happen?
-- await this.page.goto('/'); This will throw an error.
+- await this.page.goto('/'); This will give a syntax error.
 - Because await can only be used inside an async function.
 
 ## What are default global Fixtures?
 
-- Browser,Page, Context
+- browser, context, page
 
 ## What is Browser Fixture?
 
-- Browser Fixture is available for every test globally. They are wrapped in curly braces. 
-- They are saved as test("name", async({browser})=>{})
-- browser.newContext() - Creates a new browser context. It won't share cookies/cache with other browser contexts.
-- we need to add await keyword to say it has wait.
-- const browser = await browser.newContext()
-- If we are not having any parameters within newContext(), we can use "Page" Fixtures
-
-- Creates a new page in the browser context.
-- context.newPage()
-- we need to add await keyword to say it has wait.
+- The browser fixture is available to every test. Fixtures are requested inside curly braces.
+- Usage: test("name", async ({ browser }) => {})
+- browser.newContext() creates a new browser context. It does not share cookies/cache with other contexts.
+- It is asynchronous, so we add await:
+- const context = await browser.newContext()
+- context.newPage() creates a new page in that context:
 - const page = await context.newPage()
+- If we don't need any options in newContext(), we can use the page fixture instead.
 
 ## What is Page Fixture?
-- No need to add browser.newContext() and context.newPage()
-- It works as default browser fixture.
 
-## What is page.goto() does?
-- This is to navigate to main resource url.
+- It provides a ready-to-use page in its own new context.
+- No need to call browser.newContext() and context.newPage()
+
+## What does page.goto() do?
+
+- It navigates to the given URL.
 
 ## Why Fixtures are used?
 
@@ -76,31 +76,26 @@ and package-lock.json is related to package.json
 
 - To ensure tests are isolated — cookies, localStorage, and session state do not bleed between tests
 
+## What is testDir: './tests' ?
 
-## What is playwright.config.ts file?
-
-- It is a configuration file for Tests to run
-
-## what is testDir: './tests' ?
-
-- It informs from where the tests should execute.
+- It tells Playwright which folder to look in for tests.
 
 ## What are different timeouts?
 
--- Test timeout	: default: 30_000ms - 30seconds
--- Expect timeout: default: 5_000ms - 5seconds
+- Test timeout: default: 30_000ms - 30seconds
+- Expect timeout: default: 5_000ms - 5seconds
 - To override the test timeouts for entire project, we can update in config: timeout: 60_000
 - To override the expect timeouts for entire project, we can update in config: 
    expect: { timeout: 10_000 }
 
-## which BrowserName in config.ts?
+## Where to set browserName in config.ts?
 
 - In config.ts -> use: {browserName:'chromium'}
 
 ## Where to add reporter in config.ts?
 
 - In config.ts -> reporter: "html"
-- All these are exported via variable defineConfig
+- All these settings are passed to the defineConfig function
 - export default defineConfig
 
 ## In which mode the playwright tests run by default?
@@ -111,13 +106,13 @@ and package-lock.json is related to package.json
 
 - Sequentially
 
-## If there are multiple test files in tests folder, how do they run ?
+## If there are multiple test files in tests folder, how do they run?
 
-- Parallely
+- In parallel, using multiple workers.
 
 ## What does npx playwright test do?
 
-- It will find out package:  node_modules -> playwright and using it, it runs the test.
+- It finds the Playwright package in node_modules and uses it to run the tests.
 
 ## By default it runs in headless mode (no browser), To turn the execution in headed mode via terminal?
 
@@ -150,10 +145,11 @@ and package-lock.json is related to package.json
 
 ## Which methods can we use to get the text from the page?
 
-- first(), nth(i), last(), allTextContents(), textContent()
+- textContent(), innerText(), allTextContents(), allInnerTexts()
+- first(), nth(i), last() do not return text. They pick one element from a list of matches: locator.first().textContent()
 
 ## Which method waits for the element to be attached?
--  textContent() waits for element.
+-  textContent() waits for the element.
 
 ## Does allTextContents() auto-wait like textContent()?
 - allTextContents() doesn't auto-wait.  It returns whatever is in the DOM at that moment.
@@ -166,48 +162,47 @@ and package-lock.json is related to package.json
 
 ## When is toBeChecked() used?
 
--- This is used to select the radio or checkboxes
+- It is an assertion that verifies a radio button or checkbox is checked. It does not select it (use check() or click() for that).
 
 ## When is isChecked() method used?
 
--- To view the result in console, if the element is checked or not
--- if checked: true, if not: false
+- To read whether the element is checked: it returns true or false, which we can print to the console.
 
 ## Which method is used to do uncheck?
 
--- We can use uncheck()
+- We can use uncheck()
 
-## When is toHaveValue() method is used?
+## When is the toHaveValue() method used?
 
--- It is used in assertions, to validate if the dropdown selected value is there or not.
+- It is used in assertions to verify the value of an input or the selected value of a dropdown.
 
-## What is the usage of expect(await terms_checkbox.isChecked()).toBeFalsy() ?
+## What is the usage of expect(await terms_checkbox.isChecked()).toBeFalsy()?
 
--- It first checks if checkbox is checked or not
--- If the checkbox==false => then tobefalsy (is valid) and test will pass
--- If the checkbox==true => then tobefalsy (is not valid) and test will fail
+- isChecked() first reads whether the checkbox is checked.
+- If it returns false, toBeFalsy() is satisfied and the test passes.
+- If it returns true, toBeFalsy() fails and so does the test.
 
 ## What is the usage of expect(await terms_checkbox.isChecked()).toBeTruthy()?
 
--- It first checks if checkbox is checked or not
--- If the checkbox==true => then toBeTruthy (is valid) and test will pass
--- If the checkbox==false => then toBeTruthy (is not valid) and test will fail
+- isChecked() first reads whether the checkbox is checked.
+- If it returns true, toBeTruthy() is satisfied and the test passes.
+- If it returns false, toBeTruthy() fails and so does the test.
 
-## Why await is written before expect and after inside expect()?
+## Why is await written before expect in some cases and inside expect() in others?
 
---  await expect(terms_checkbox).toBeChecked()
---  expect(await terms_checkbox.isChecked()).toBeTruthy()
---  When the action is performed outside the locator scope, so await is outside
---  When the action is performed inside the locator scope, so await is inside.
+- await expect(terms_checkbox).toBeChecked()
+- expect(await terms_checkbox.isChecked()).toBeTruthy()
+- await goes before whatever returns a Promise.
+- In the first, the assertion takes a locator and is asynchronous: it retries until it passes or the expect timeout is reached.
+- In the second, isChecked() is asynchronous: it reads the state once, and toBeTruthy() checks that plain boolean without retrying.
+- Prefer the first form to avoid flaky tests.
 
+## When do we use toHaveAttribute("class","blinkingText")?
 
-## When do we use - toHaveAttribute("class","blinkingText")  ?
+- To check that a DOM element has an attribute with a given value:
+- await expect(blinkingText_docs_request).toHaveAttribute("class","blinkingText")
 
--- This is used to check the dom element has attribute with value: 
--- await expect(blinkingText_docs_request).toHaveAttribute("class","blinkingText") 
-
-
-## what does Promise<void> do?
+## What does Promise<void> do?
 
 - Every async function automatically returns a Promise.
 - Void means: This function doesn't return any meaningful value.
@@ -229,10 +224,6 @@ and package-lock.json is related to package.json
 
 -  In a JSON file, which is imported into the test file.
 
-## What is the usage of `playwright.config.ts`?
-
--  It controls all of the framework configuration for Playwright.
-
 ## What is the difference between `readonly` and `private`?
 
 - **`readonly page: Page`**: can be accessed from outside the class, but cannot be reassigned after construction.
@@ -243,18 +234,15 @@ and package-lock.json is related to package.json
 
 - No — page objects should only contain interaction logic; assertions belong in tests
 
-## If you want to get the text within the locator, which locator do you use?
+## If you want to get the text within a locator, which method do you use?
 
-- this.page.locator.innerText()
+- this.page.locator(selector).innerText()
 
+## What happens when a locator action exceeds the test timeout?
 
-## Timeouts:
-
+- Example error when a test runs past its timeout:
 - Error: locator.innerText: Test timeout of 30000ms exceeded.
-
 
 ## Why should locators be defined in the constructor rather than inline in each method?
 
 -  Locators defined once and reused are easier to update when the UI changes
-
-

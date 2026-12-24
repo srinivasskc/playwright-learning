@@ -11,7 +11,7 @@
 - npm install -D @playwright/test@latest
 - npx playwright install --with-deps
 
-## Check instaled version
+## Check installed version
 - npx playwright --version
 - Version 1.65.2
 
@@ -24,7 +24,7 @@
 ## Runs the tests only on Desktop Chrome.
 - npx playwright test --project=chromium
     
-## Runs the tests in a specific file without extension.
+## Runs the tests in a specific file.
 - npx playwright test <tests/example.spec.ts>
     
 ## Runs the tests in debug mode.
@@ -34,7 +34,7 @@
 - npx playwright codegen
     
 ## To open last HTML report run
-- npx playwright test show-report
+- npx playwright show-report
 
 ## Tagging the tests with @smoke ("Test with valid creds @smoke")
 - npx playwright test --grep @smoke
@@ -62,7 +62,7 @@
 - Pages: Business Logic or Validation
 - Tests: Specifically for Tests and will call Pages
 
-## 
+## Base URL
 - baseURL: process.env.BASE_URL
 - So, in spec.ts file: await page.goto("/")
 
@@ -100,4 +100,4 @@
 
 ```https://playwright.dev/docs/api/class-locator```
 
-- Ex: first(), nth(i), last(), allTextContents(), textContent()
+- Ex: first(), nth(i), last() pick elements; allTextContents(), textContent() get text
