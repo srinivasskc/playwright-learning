@@ -160,6 +160,52 @@ and package-lock.json is related to package.json
 - Alternative approach is: wait for the first product to appear (most direct) 
 - await <locator>.first().waitFor()
 
+## Why do we use await page.pause()?
+
+- This lets to pause the interaction on page, and debug using playwright inspector.
+
+## When is toBeChecked() used?
+
+-- This is used to select the radio or checkboxes
+
+## When is isChecked() method used?
+
+-- To view the result in console, if the element is checked or not
+-- if checked: true, if not: false
+
+## Which method is used to do uncheck?
+
+-- We can use uncheck()
+
+## When is toHaveValue() method is used?
+
+-- It is used in assertions, to validate if the dropdown selected value is there or not.
+
+## What is the usage of expect(await terms_checkbox.isChecked()).toBeFalsy() ?
+
+-- It first checks if checkbox is checked or not
+-- If the checkbox==false => then tobefalsy (is valid) and test will pass
+-- If the checkbox==true => then tobefalsy (is not valid) and test will fail
+
+## What is the usage of expect(await terms_checkbox.isChecked()).toBeTruthy()?
+
+-- It first checks if checkbox is checked or not
+-- If the checkbox==true => then toBeTruthy (is valid) and test will pass
+-- If the checkbox==false => then toBeTruthy (is not valid) and test will fail
+
+## Why await is written before expect and after inside expect()?
+
+--  await expect(terms_checkbox).toBeChecked()
+--  expect(await terms_checkbox.isChecked()).toBeTruthy()
+--  When the action is performed outside the locator scope, so await is outside
+--  When the action is performed inside the locator scope, so await is inside.
+
+
+## When do we use - toHaveAttribute("class","blinkingText")  ?
+
+-- This is used to check the dom element has attribute with value: 
+-- await expect(blinkingText_docs_request).toHaveAttribute("class","blinkingText") 
+
 
 ## what does Promise<void> do?
 
